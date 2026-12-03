@@ -21,7 +21,7 @@
     </div>
     <app-calculation-display
       *ngIf="section?.attendanceSum"
-      [label]="section?.attendanceSumLabel"
+      [label]="section?.attendanceSumLabel?.toUpperCase()"
       [value]="section?.attendanceSum?.result"
       [subtext]="section?.isLegacy ? '' : section?.attendanceSum?.formula"
       [colorClass]="section?.isLegacy ? 'grey' : 'blue'"
