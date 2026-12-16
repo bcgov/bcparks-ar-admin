@@ -59,10 +59,47 @@ export class FrontcountryCampingAccordionComponent implements OnDestroy {
 
   buildAccordion() {
     const hasSecondCarsFormerly = this.data?.secondCarsAttendanceStandard || this.data?.secondCarsAttendanceSocial ||  this.data?.secondCarsAttendanceSenior;
+    const hasPartiesFormerly = this.data?.campingPartyNightsAttendanceStandard || this.data?.campingPartyNightsAttendanceSocial ||  this.data?.campingPartyNightsAttendanceLongStay;
     this.summaries = [
       {
-        isLegacy: this.data?.isLegacy || false,
         title: 'Camping party nights',
+      },
+      ...(hasPartiesFormerly ? [{
+        isLegacy: this.data?.isLegacy || false,
+        attendanceLabel: 'Total attendance (people)',
+        attendanceSumLabel: 'Total camping party nights',
+        attendanceItems: [
+          {
+            itemName: 'Standard parties',
+            value: this.data?.campingPartyNightsAttendanceStandard,
+            variance: this.variance?.value?.hasOwnProperty('campingPartyNightsAttendanceStandard')
+          },
+          {
+            itemName: 'Social Services Camping Fee Exemption (SSCFE) parties',
+            value: this.data?.campingPartyNightsAttendanceSocial,
+            variance: this.variance?.value?.hasOwnProperty('campingPartyNightsAttendanceSocial')
+          },
+          {
+            itemName: 'Long stay parties',
+            value: this.data?.campingPartyNightsAttendanceLongStay,
+            variance: this.variance?.value?.hasOwnProperty('campingPartyNightsAttendanceLongStay')
+          },
+        ],
+        attendanceSum: this.formulaService.frontcountryCampingPartyAttendance(
+          [
+            this.data?.campingPartyNightsAttendanceStandard,
+            this.data?.campingPartyNightsAttendanceSocial,
+            this.data?.campingPartyNightsAttendanceLongStay,
+          ]),
+        attendanceTotal:
+          this.formulaService.frontcountryCampingPartyAttendance([
+            this.data?.campingPartyNightsAttendanceStandard,
+            this.data?.campingPartyNightsAttendanceSocial,
+            this.data?.campingPartyNightsAttendanceLongStay,
+          ], this.data?.config?.attendanceModifier),
+      }] : []),
+      {
+        isLegacy: this.data?.isLegacy || false,
         subtitle: 'Winter rate parties',
         attendanceLabel: 'Total attendance (people)',
         attendanceItems: [

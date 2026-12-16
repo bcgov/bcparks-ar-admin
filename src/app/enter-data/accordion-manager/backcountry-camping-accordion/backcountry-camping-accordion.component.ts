@@ -102,6 +102,11 @@ export class BackcountryCampingAccordionComponent implements OnDestroy {
       this.summaries = [
         {
           attendanceItems: [
+            ...(this.data?.people ? [{
+              itemName: 'People',
+              value: this.data?.people,
+              variance: this.variance?.value?.hasOwnProperty('people')
+            }] : []),
             {
               itemName: 'Adults (16+)',
               value: this.data?.peopleAdult,
